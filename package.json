@@ -1,0 +1,14 @@
+{
+  "name": "portfolia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio for Ummadi Nithin Kumar Reddy built with HTML5, CSS3, and Vanilla JavaScript.",
+  "scripts": {
+    "dev": "vite",
+    "build":"vite build",
+    "preview":"vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
