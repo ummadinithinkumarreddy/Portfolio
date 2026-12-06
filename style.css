@@ -1396,7 +1396,8 @@ body {
 }
 
 .profile-card {
-  min-height: 500px;
+  width: min(100%, 420px);
+  min-height: 0;
 }
 
 .profile-card::after {
@@ -1408,17 +1409,17 @@ body {
   z-index: 1;
   display: block;
   width: 100%;
-  height: clamp(190px, 20vw, 230px);
+  height: auto;
   margin: 3.5rem 0 1.2rem;
   border: 1px solid rgba(242, 177, 166, 0.28);
   border-radius: 20px;
-  object-fit: cover;
-  object-position: center 25%;
+  object-fit: contain;
+  object-position: center;
   box-shadow: 0 16px 42px rgba(0, 0, 0, 0.25);
 }
 
 @media (max-width: 768px) {
   .profile-card {
-    min-height: 470px;
+    min-height: 0;
   }
 }
