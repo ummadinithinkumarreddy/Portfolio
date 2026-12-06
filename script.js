@@ -56,6 +56,58 @@
     document.querySelectorAll("main section[id]").forEach((section) => navObserver.observe(section));
   }
 
+  const terminalForm = document.getElementById("terminal-form");
+  const terminalInput = document.getElementById("terminal-input");
+  const terminalOutput = document.getElementById("terminal-output");
+  const terminalCommands = {
+    help: "Available commands: about, skills, projects, experience, contact, clear.",
+    about: "I'm Ummadi Nithin Kumar Reddy, a 2026 Computer Science graduate focused on Java, object-oriented programming, and MySQL.",
+    skills: "Java · OOP · SQL · MySQL · JavaScript · HTML · CSS · Bootstrap · React.js · Spring Boot · Git",
+    projects: "European Travel Organization Database — a 10-table MySQL booking schema. Age Calculator — a responsive JavaScript date calculator. See the Projects section for details.",
+    experience: "Full Stack Java Intern at ExcelR EdTech with APSCHE, May–July 2025. Built responsive pages and practiced MySQL CRUD workflows.",
+    contact: "Email: nithinreddy8074@gmail.com · LinkedIn: linkedin.com/in/ummadi-nithin-kumar-reddy · GitHub: github.com/ummadinithinkumarreddy"
+  };
+
+  const runTerminalCommand = (rawCommand) => {
+    if (!terminalOutput) return;
+    const command = rawCommand.trim().toLowerCase();
+    if (!command) return;
+
+    if (command === "clear") {
+      terminalOutput.replaceChildren();
+      return;
+    }
+
+    const commandLine = document.createElement("p");
+    commandLine.className = "terminal-command";
+    commandLine.textContent = `nithin@portfolio:~$ ${rawCommand.trim()}`;
+    terminalOutput.append(commandLine);
+
+    const response = document.createElement("p");
+    response.className = "terminal-response";
+    response.textContent = Object.prototype.hasOwnProperty.call(terminalCommands, command)
+      ? terminalCommands[command]
+      : `Command not found: ${command}. Type "help" to see available commands.`;
+    terminalOutput.append(response);
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  };
+
+  if (terminalForm && terminalInput) {
+    terminalForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      runTerminalCommand(terminalInput.value);
+      terminalInput.value = "";
+      terminalInput.focus();
+    });
+
+    document.querySelectorAll("[data-command]").forEach((button) => {
+      button.addEventListener("click", () => {
+        runTerminalCommand(button.getAttribute("data-command") || "");
+        terminalInput.focus();
+      });
+    });
+  }
+
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
 })();
